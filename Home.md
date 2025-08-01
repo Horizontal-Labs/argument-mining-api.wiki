@@ -43,6 +43,7 @@ argument-mining-api/
 ├── requirements.txt # Python dependencies
 ├── README.md # Project documentation
 └── .gitignore # Git ignore rules
+```` ``` ````
 
 ## 🚀 How It Works
 The API exposes a `/chat` endpoint, which processes text as follows:
