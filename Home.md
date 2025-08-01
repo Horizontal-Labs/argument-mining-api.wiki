@@ -75,6 +75,7 @@ POST /chat
   "model": "openai",
   "message": "Climate change is caused by human activity."
 }
+```
 ### ✅ Response
 ```json
 {
@@ -90,7 +91,7 @@ POST /chat
     "stance_relations": []
   }
 }
-
+```
 ## 🔥 Key Components
 ### **`model_client.py`**
 - Core service orchestrating the argument mining pipeline.
@@ -120,6 +121,7 @@ class AduAndStanceClassifier(ABC):
     def classify_stance(self, linked_argument_units: LinkedArgumentUnits, originalText: str) -> LinkedArgumentUnitsWithStance:
         """Classify stance relationships between claims and premises."""
         pass
+```    
 #### `ClaimPremiseLinker` (for linking claims to premises)
 ```python
 class ClaimPremiseLinker(ABC):
@@ -127,7 +129,7 @@ class ClaimPremiseLinker(ABC):
     def link_claims_to_premises(self, unlinked_argument_units: UnlinkedArgumentUnits, max_retries: int) -> LinkedArgumentUnits:
         """Links claims to premises and returns relationships."""
         pass
-
+```
 ## 📌 Available Endpoints
 | Endpoint   | Method | Description |
 |------------|--------|-------------|
