@@ -148,3 +148,33 @@ pip install -r requirements.txt
 
 # Run the API
 uvicorn app.main:app --reload
+
+## 🚀 Development Workflow
+
+### Backend Development
+1. **Start Backend Server:**
+   ```bash
+   cd argument-mining-api
+   source venv/bin/activate
+   export OPEN_AI_KEY="your_key"
+   export HF_TOKEN="your_token"
+   uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+   ```
+
+2. **Test API Endpoints:**
+   ```bash
+   curl -X GET http://127.0.0.1:8000/health/
+   curl -X POST http://127.0.0.1:8000/chat/send -H "Content-Type: application/json" -d '{"session_id": "test", "model": "openai", "message": "test message"}'
+   ```
+
+### Frontend Integration
+1. **Start Frontend Server:**
+   ```bash
+   cd armin-app
+   npm run dev
+   ```
+
+2. **Access Application:**
+   - Frontend: http://localhost:5173
+   - Backend API: http://127.0.0.1:8000
+   - API Docs: http://127.0.0.1:8000/docs
