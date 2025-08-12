@@ -4,11 +4,11 @@ Here you can find information about the functionalities of the Argument Mining P
 
 # 📘 Argument Mining API - Wiki
 
-## 📂 Project Overview
+## 📂 Overview
 The **Argument Mining API** is a FastAPI-based backend designed to extract argumentative discourse units (ADUs), classify them as claims or premises, determine their stances, and link them logically.  
 The system is **model-agnostic**, supporting multiple LLM backends (OpenAI, TinyLlama, ModernBERT) through a standardized interface.
 
-## 🏗 Project Structure
+## 🏗 Structure
 ```plaintext
 argument-mining-api/
 ├── app/
