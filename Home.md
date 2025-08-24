@@ -341,7 +341,7 @@ docker-compose pull && docker-compose up -d
 
 **ModernBERT Import Error**
 - Ensure transformers>=4.48.0
-- Check Python version (3.11 recommended)
+- Check Python version (3.11,3.12 recommended)
 - Verify TORCH_COMPILE_DISABLE=1 is set
 
 **TinyLlama Authentication Failed**
