@@ -17,7 +17,7 @@
 An API service that automatically extracts argumentative structures from text using multiple AI models. It identifies claims and premises, links them together, and determines whether premises support or oppose claims.
 
 ### Key Features
-- **4 Model Options**: ModernBERT, DeBERTa, TinyLlama, OpenAI GPT
+- **4 Model Options**: ModernBERT, DeBERTa, TinyLlama, OpenAI GPT4.1
 - **Flexible Pipeline**: Choose different models for different tasks
 - **Production Ready**: Docker support with CI/CD pipeline
 - **Auto-updates**: Automatic deployment with Watchtower
@@ -148,7 +148,7 @@ curl -X POST "http://localhost:10234/chat/send" \
 - `modernbert` - Fast and accurate (PEFT adapters)
 - `deberta` - Lightweight encoder model
 - `tinyllama` - Small language model (1.1B parameters)
-- `openai` - GPT-based, most accurate (requires API key)
+- `openai` - GPT 4.1 based, most accurate (requires API key)
 
 ### Health Check: `/health`
 
