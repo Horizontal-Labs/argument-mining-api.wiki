@@ -398,5 +398,6 @@ ports:
 ---
 
 *Developed as part of a university project on Argument Mining and Natural Language Processing.*
+
 **Repository**: https://github.com/Horizontal-Labs/argument-mining-api
 **Frontend**: https://github.com/Horizontal-Labs/armin-app
