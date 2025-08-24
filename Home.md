@@ -3,11 +3,10 @@
 ## Table of Contents
 1. [Overview](#overview)
 2. [Quick Start](#quick-start)
-3. [API Usage](#api-usage)
-4. [Architecture](#architecture)
-5. [Models](#models)
-6. [Deployment](#deployment)
-7. [Development](#development)
+3. [Architecture](#architecture)
+4. [Models](#models)
+5. [Deployment](#deployment)
+6. [Development](#development)
 
 ---
 
@@ -99,63 +98,6 @@ export HF_TOKEN=your_token
 # Run server
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
-
----
-
-## API Usage
-
-### Main Endpoint: `/chat/send`
-
-**Request:**
-```bash
-curl -X POST "http://localhost:10234/chat/send" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "session_id": "test-session",
-    "adu_classifier_model": "modernbert",
-    "stance_classifier_model": "modernbert",
-    "message": "Climate change is real. Global temperatures have risen by 1.1 degrees Celsius since pre-industrial times."
-  }'
-```
-
-**Response:**
-```json
-{
-  "claims": [{
-    "uuid": "550e8400-e29b-41d4-a716-446655440000",
-    "text": "Climate change is real",
-    "type": "claim",
-    "confidence": 0.95
-  }],
-  "premises": [{
-    "uuid": "550e8400-e29b-41d4-a716-446655440001",
-    "text": "Global temperatures have risen by 1.1 degrees",
-    "type": "premise",
-    "confidence": 0.92
-  }],
-  "stance_relations": [{
-    "claim_id": "550e8400-e29b-41d4-a716-446655440000",
-    "premise_id": "550e8400-e29b-41d4-a716-446655440001",
-    "stance": "pro",
-    "confidence": 0.88
-  }],
-  "adu_model_used": "modernbert",
-  "stance_model_used": "modernbert"
-}
-```
-
-### Available Models
-- `modernbert` - Fast (PEFT adapters)
-- `deberta` - Lightweight encoder model (Not so accurate, because we didn't have the resources to train it properly)
-- `tinyllama` - Small language model (1.1B parameters)
-- `openai` - GPT 4.1 based, (requires API key)
-
-### Health Check: `/health`
-
-```bash
-curl http://localhost:10234/health
-```
-
 ---
 
 ## Architecture
@@ -181,35 +123,12 @@ Text Input → ADU Classification → Claim-Premise Linking → Stance Classific
 
 ## Models
 
-| Model | Speed | Accuracy | Memory | Best Use Case |
-|-------|-------|----------|--------|---------------|
-| **ModernBERT** | Fast | High | 2GB | Production, balanced performance |
-| **DeBERTa** | Fast | Medium | 1GB | Low-resource environments |
-| **TinyLlama** | Medium | Medium | 2GB | Edge deployment, offline use |
-| **OpenAI** | Slow | Highest | Minimal | Maximum accuracy, research |
-
-### Model Details
-
-**ModernBERT**: Uses PEFT (Parameter-Efficient Fine-Tuning) adapters on ModernBERT-base
-- ADU identification via token classification
-- ADU classification via sequence classification
-- Stance classification on linked pairs
-
-**DeBERTa**: Pre-trained models from HuggingFace
-- Sentence-level classification only
-- Separate models for type and stance
-
-**TinyLlama**: 1.1B parameter language model
-- Context-aware processing
-- Prompt-based classification
-- PEFT adapter for fine-tuning
-
-**OpenAI**: GPT-3.5/GPT-4 API
-- Best accuracy
-- Handles complex argumentative structures
-- Requires API key and internet
-
----
+| Model | Speed | Memory |
+|-------|-------|----------|
+| **ModernBERT** | Fast | 2GB |
+| **DeBERTa** | Fast | 1GB |
+| **TinyLlama** | Medium | 2GB |
+| **OpenAI** | Medium | None |
 
 ## Deployment
 
@@ -322,10 +241,6 @@ docker build -t argument-mining-api .
 
 # View logs
 docker logs -f argument-mining-api
-
-# Enter container
-docker exec -it argument-mining-api /bin/bash
-
 # Stop services
 docker-compose down
 
@@ -341,7 +256,7 @@ docker-compose pull && docker-compose up -d
 
 **ModernBERT Import Error**
 - Ensure transformers>=4.48.0
-- Check Python version (3.11,3.12 recommended)
+- Check Python version (3.11, 3.12 recommended)
 - Verify TORCH_COMPILE_DISABLE=1 is set
 
 **TinyLlama Authentication Failed**
@@ -357,7 +272,7 @@ ports:
 ```
 
 **Out of Memory**
-- Use smaller models (deberta)
+- Use smaller models
 - Limit concurrent requests
 - Use CPU-optimized PyTorch builds
 
@@ -372,7 +287,7 @@ ports:
 
 | Variable | Description | Required | Default |
 |----------|-------------|----------|---------|
-| `OPENAI_API_KEY` | OpenAI API key | For OpenAI model | - |
+| `OPENAI_API_KEY` | OpenAI API key | For OpenAI models | - |
 | `HF_TOKEN` | HuggingFace token | Yes | - |
 | `PORT` | API server port | No | 10234 |
 | `TORCH_COMPILE_DISABLE` | Disable torch compilation | No | 1 (in Docker) |
@@ -397,8 +312,8 @@ ports:
 
 ---
 
-*Developed as part of a university project on Argument Mining and Natural Language Processing.*
-
 **Repository**: https://github.com/Horizontal-Labs/argument-mining-api
 
 **Frontend**: https://github.com/Horizontal-Labs/armin-app
+
+*Developed as part of a university project on Argument Mining and Natural Language Processing.*
