@@ -145,10 +145,10 @@ curl -X POST "http://localhost:10234/chat/send" \
 ```
 
 ### Available Models
-- `modernbert` - Fast and accurate (PEFT adapters)
-- `deberta` - Lightweight encoder model
+- `modernbert` - Fast (PEFT adapters)
+- `deberta` - Lightweight encoder model (Not so accurate, because we didn't have the resources to train it properly)
 - `tinyllama` - Small language model (1.1B parameters)
-- `openai` - GPT 4.1 based, most accurate (requires API key)
+- `openai` - GPT 4.1 based, (requires API key)
 
 ### Health Check: `/health`
 
