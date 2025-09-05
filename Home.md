@@ -320,6 +320,68 @@ ports:
 
 ---
 
+## LLM Prompts
+
+- Models: TinyLlama‑Finetuned, TinyLlama (Base), Qwen 2.5 1.5B Instruct, Llama 3.2 3B Instruct, and OpenAI GPT models.
+(Encoders like ModernBERT/DeBERTa don’t use prompts.)
+- Format: Chat-style (system + user). If a chat template exists, we use it.
+- Decoding: Deterministic, constrained to one-word labels:
+    - ADU → claim or premise
+    - Stance → pro or con
+
+### ADU Classification
+
+- System: Define “claim” vs “premise”; ask for exactly one lowercase word.
+- User (template):
+  Context before: "<before>"
+  TARGET sentence: "<target>"
+  Context after: "<after>"
+
+  Is the TARGET sentence a claim or a premise? Respond with exactly one word: claim or premise.
+### Stance Classification
+
+- System: Decide if the evidence supports (pro) or refutes (con) the claim; answer with one word.
+- User (template, with context):
+  Claim with context: <claim_context>
+  Evidence with context: <premise_context>
+
+  Focus on this specific claim: "<claim>"
+  Focus on this specific evidence: "<premise>"
+
+  Stance:
+(If no context: use Claim: ..., Evidence: ..., then Stance:)
+
+## Few‑Shot (Optional)
+
+- Toggle separately per stage via API:
+    - use_few_shot_adu (for ADU)
+    - use_few_shot_stance (for Stance)
+    - Legacy use_few_shot applies to both if specific flags are not set.
+- ADU few‑shot (prepended):
+  Examples:
+  Context before: "Many cities invest in public transit."
+  TARGET sentence: "Subsidizing buses reduces traffic congestion."
+  Context after: "This policy also lowers emissions."
+  Answer: premise
+
+  Context before: "A new tax was proposed last year."
+  TARGET sentence: "The tax should be implemented immediately."
+  Context after: "Opponents argue it harms small businesses."
+  Answer: claim
+- Stance few‑shot (prepended):
+  Examples:
+  Claim with context: Banning plastic bags will protect the environment.
+  Evidence with context: Studies show a reduction in litter after bans.
+  Stance: pro
+
+  Claim with context: The new speed cameras are unnecessary.
+  Evidence with context: Data indicates accidents decreased without cameras.
+  Stance: con
+Notes: Outputs are always a single word; anything else is rejected by decoding constraints. Context windows are built
+from nearby sentences to improve decisions.
+
+---
+
 **Repository**: https://github.com/Horizontal-Labs/argument-mining-api
 
 **Frontend**: https://github.com/Horizontal-Labs/armin-app
