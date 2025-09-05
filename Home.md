@@ -259,6 +259,7 @@ docker-compose pull && docker-compose up -d
 
 ### Common Issues
 
+
 **ModernBERT Import Error**
 - Ensure transformers>=4.48.0
 - Check Python version (3.11, 3.12 recommended)
@@ -268,6 +269,7 @@ docker-compose pull && docker-compose up -d
 - Check HF_TOKEN is set correctly
 - Verify token has read permissions
 - Token must be passed to Docker container
+- Llama 3.2 3B Instruct is a gated Hugging Face model; requires accepting the license and setting HF_TOKEN.
 
 **Port Already in Use**
 ```bash
