@@ -2,11 +2,38 @@
 
 ## Table of Contents
 1. [Overview](#overview)
+   - [What is this project?](#what-is-this-project)
+   - [Key Features](#key-features)
 2. [Quick Start](#quick-start)
+   - [Prerequisites](#prerequisites)
+   - [Running with Docker (Recommended)](#running-with-docker-recommended)
+     - [Development Mode](#development-mode)
+     - [Production Mode](#production-mode)
+     - [Manual Production Setup](#manual-production-setup)
+   - [Running Locally (Development)](#running-locally-development)
 3. [Architecture](#architecture)
+   - [Processing Pipeline](#processing-pipeline)
+   - [Three-Stage Processing](#three-stage-processing)
+   - [Components](#components)
 4. [Models](#models)
 5. [Deployment](#deployment)
+   - [Using the Setup Script (Recommended)](#using-the-setup-script-recommended)
+   - [Manual Docker Deployment](#manual-docker-deployment)
+   - [Automatic Updates with Watchtower](#automatic-updates-with-watchtower)
+   - [CI/CD Pipeline](#cicd-pipeline)
 6. [Development](#development)
+   - [Project Structure](#project-structure)
+   - [Adding New Features](#adding-new-features)
+   - [Docker Commands](#docker-commands)
+7. [Troubleshooting](#troubleshooting)
+   - [Common Issues](#common-issues)
+8. [Environment Variables](#environment-variables)
+9. [API Documentation](#api-documentation)
+10. [Support](#support)
+11. [LLM Prompts](#llm-prompts)
+    - [ADU Classification](#adu-classification)
+    - [Stance Classification](#stance-classification)
+12. [Few-Shot (Optional)](#few-shot-optional)
 
 ---
 
@@ -37,7 +64,7 @@ An API service that automatically extracts argumentative structures from text us
 
 ```bash
 # Clone repository
-git clone https://github.com/your-repo/argument-mining-api.git
+git clone https://github.com/Horizontal-Labs/argument-mining-api.git
 cd argument-mining-api
 
 # Create .env file
@@ -81,7 +108,7 @@ docker-compose -f docker-compose.prod.yml up -d
 
 ```bash
 # Clone repository
-git clone https://github.com/your-repo/argument-mining-api.git
+git clone https://github.com/Horizontal-Labs/argument-mining-api.git
 cd argument-mining-api
 
 # Create virtual environment
