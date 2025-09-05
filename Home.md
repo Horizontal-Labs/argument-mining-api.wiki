@@ -16,9 +16,9 @@
 An API service that automatically extracts argumentative structures from text using multiple AI models. It identifies claims and premises, links them together, and determines whether premises support or oppose claims.
 
 ### Key Features
-- **4 Model Options**: ModernBERT, DeBERTa, TinyLlama, OpenAI GPT4.1
+- **9 Model Options**: ModernBERT, DeBERTa, TinyLlama, Qwen, OpenAI GPTs
 - **Flexible Pipeline**: Choose different models for different tasks
-- **Production Ready**: Docker support with CI/CD pipeline
+- **Production Ready**: Docker support with CI/CD build pipeline.
 - **Auto-updates**: Automatic deployment with Watchtower
 
 ---
@@ -29,7 +29,7 @@ An API service that automatically extracts argumentative structures from text us
 - Python 3.12 or Docker and Docker Compose
 - Git
 - OpenAI API key (if using OpenAI model)
-- HuggingFace token
+- Hugging Face token (required for Tiny Llama model – you must [accept the terms](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct) before use)  
 
 ### Running with Docker (Recommended)
 
@@ -95,8 +95,8 @@ pip install -r requirements.txt
 export OPENAI_API_KEY=your_key
 export HF_TOKEN=your_token
 
-# Run server
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+# Run server (Has to be executed from Project Root)
+python -m app.main 
 ```
 ---
 
@@ -124,11 +124,16 @@ Text Input → ADU Classification → Claim-Premise Linking → Stance Classific
 ## Models
 
 | Model | Speed | Memory |
-|-------|-------|----------|
-| **ModernBERT** | Fast | 2GB |
-| **DeBERTa** | Fast | 1GB |
-| **TinyLlama** | Medium | 2GB |
-| **OpenAI** | Medium | None |
+|-------|-------|--------|
+| ModernBERT (PEFT) | Fast | ~2 GB |
+| DeBERTa | Fast | ~1 GB |
+| TinyLlama‑Finetuned (PEFT) | Medium | ~2 GB |
+| TinyLlama (Base) | Medium | ~2 GB |
+| Qwen 2.5 1.5B Instruct | Medium | ~2–3 GB |
+| Llama 3.2 3B Instruct | Slow | ~6–8 GB |
+| OpenAI GPT‑4.1 (previous flagship) | Cloud | n/a |
+| OpenAI GPT‑5 | Cloud | n/a |
+| OpenAI GPT‑5 Mini | Cloud | n/a |
 
 ## Deployment
 
@@ -206,7 +211,7 @@ argument-mining-api/
 │   │   └── models/         # Data models
 │   └── main.py            # FastAPI application
 ├── scripts/
-│   └── setup-server.sh    # Deployment script
+│   └── setup-server.sh    # Script that sets up environment variables
 ├── Dockerfile             # Multi-stage build
 ├── docker-compose.yml     # Development setup
 ├── docker-compose.prod.yml# Production setup
@@ -227,7 +232,7 @@ argument-mining-api/
    pip install -e .
    
    # Run with auto-reload
-   uvicorn app.main:app --reload
+   python -m app.main
    
    # Test your changes
    curl -X POST http://localhost:8000/chat/send ...
