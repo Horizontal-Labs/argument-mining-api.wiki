@@ -65,6 +65,7 @@ The setup script will:
 4. Start services with docker-compose
 
 The API will be available at `http://localhost:10234`
+> **⚠️ Attention:** This differs from the development port `8000`. So you might have to consider that in the Frontend Configuration!
 
 **Manual Production Setup:**
 ```bash
