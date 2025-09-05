@@ -151,21 +151,17 @@ Text Input → ADU Classification → Claim-Premise Linking → Stance Classific
 
 ## Models
 
-| Model | HF/OpenAI ID | Notes |
-| ModernBERT (PEFT) | answerdotai/ModernBERT-base | Encoder backbone with three PEFT adapters (local):
-adu_identification (checkpoint-9822, token classification), adu_classification (checkpoint-9822, sequence
-classification), stance_classification (checkpoint-4911, sequence classification). |
-| DeBERTa | mrkk11/deberta-stance | Two encoder heads loaded from subfolders: deberta-type-checkpoints (claim/premise)
-and deberta-stance-checkpoints (pro/con). |
-| TinyLlama‑Finetuned (PEFT) | Base: TinyLlama/TinyLlama-1.1B-Chat-v1.0 + adapter: TinyLlama-1.1B-Chat-v1.0_finetuned
-(local) | Chat‑tuned LLM with our PEFT adapter for ADU/stance prompts. |
-| TinyLlama (Base) | TinyLlama/TinyLlama-1.1B-Chat-v1.0 | No adapter; same prompts and decoding constraints. |
-| Qwen 2.5 1.5B Instruct | Qwen/Qwen2.5-1.5B-Instruct | Public chat‑tuned LLM; supports our constrained one‑word
-outputs. |
-| Llama 3.2 3B Instruct | meta-llama/Llama-3.2-3B-Instruct | Gated on HF (requires access + HF_TOKEN). |
-| OpenAI GPT‑4.1 | gpt-4.1 | Previous flagship model. |
-| OpenAI GPT‑5 | gpt-5 | Current high‑end model. |
-| OpenAI GPT‑5 Mini | gpt-5-mini | Faster, lower‑latency variant. |
+| Model                     | HF/OpenAI ID                         | Notes                                                                                                                                |
+|----------------------------|---------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
+| ModernBERT (PEFT)          | answerdotai/ModernBERT-base           | Encoder backbone with three PEFT adapters (local): adu_identification (checkpoint-9822, token classification), adu_classification (checkpoint-9822, sequence classification), stance_classification (checkpoint-4911, sequence classification). |
+| DeBERTa                   | mrkk11/deberta-stance                 | Two encoder heads loaded from subfolders: deberta-type-checkpoints (claim/premise) and deberta-stance-checkpoints (pro/con).          |
+| TinyLlama-Finetuned (PEFT) | Base: TinyLlama/TinyLlama-1.1B-Chat-v1.0 + adapter: TinyLlama-1.1B-Chat-v1.0_finetuned (local) | Chat-tuned LLM with our PEFT adapter for ADU/stance prompts.                                                                          |
+| TinyLlama (Base)           | TinyLlama/TinyLlama-1.1B-Chat-v1.0    | No adapter; same prompts and decoding constraints.                                                                                    |
+| Qwen 2.5 1.5B Instruct     | Qwen/Qwen2.5-1.5B-Instruct            | Public chat-tuned LLM; supports our constrained one-word outputs.                                                                     |
+| Llama 3.2 3B Instruct      | meta-llama/Llama-3.2-3B-Instruct      | Gated on HF (requires access + HF_TOKEN).                                                                                             |
+| OpenAI GPT-4.1             | gpt-4.1                               | Previous flagship model.                                                                                                              |
+| OpenAI GPT-5               | gpt-5                                 | Current high-end model.                                                                                                               |
+| OpenAI GPT-5 Mini          | gpt-5-mini                            | Faster, lower-latency variant.                                                                                                        |
 
 ## Deployment
 
