@@ -323,7 +323,7 @@ ports:
 | Variable | Description | Required | Default |
 |----------|-------------|----------|---------|
 | `OPENAI_API_KEY` | OpenAI API key | For OpenAI models | - |
-| `HF_TOKEN` | HuggingFace token | Yes | - |
+| `HF_TOKEN` | HuggingFace token | Yes [accept the terms](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct) | - |
 | `PORT` | API server port | No | 10234 |
 | `TORCH_COMPILE_DISABLE` | Disable torch compilation | No | 1 (in Docker) |
 | `TOKENIZERS_PARALLELISM` | Tokenizer parallelism | No | false |
